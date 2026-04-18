@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student OS| Dashboard</title>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons (Boxicons for clean, minimalist look) -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar glass-panel">
+            <div class="logo">
+                <i class='bx bx-hive'></i>
+                <span>Student Dashboard</span>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="#dashboard" class="nav-item active">
+                    <i class='bx bx-grid-alt'></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#tasks" class="nav-item">
+                    <i class='bx bx-check-square'></i>
+                    <span>Tasks</span>
+                </a>
+                <a href="#notes" class="nav-item">
+                    <i class='bx bx-notepad'></i>
+                    <span>Notes</span>
+                </a>
+                <a href="#timer" class="nav-item">
+                    <i class='bx bx-timer'></i>
+                    <span>Timer</span>
+                </a>
+                <a href="#progress" class="nav-item">
+                    <i class='bx bx-bar-chart-alt-2'></i>
+                    <span>Progress</span>
+                </a>
+            </nav>
+
+            <div class="profile-section">
+                <div class="avatar">
+                    <i class='bx bx-user'></i>
+                </div>
+                <span>Student</span>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <!-- Main Content Area -->
+        <main class="main-content" id="main-content">
+
+            <!-- DASHBOARD SECTION -->
+            <section id="dashboard" class="nav-section active-section">
+                <!-- Header section with Dynamic Greeting -->
+                <header class="top-header">
+                    <div class="greeting-box">
+                        <h1 id="greeting-title" class="typing-text">Good Morning.</h1>
+                        <p class="subtitle">Let's make today productive.</p>
+                    </div>
+                    <div class="header-actions">
+                        <div class="date-widget glass-panel" id="current-date">
+                            Mon, Oct 24
+                        </div>
+                    </div>
+                </header>
+                
+                <div class="glass-panel fade-in-up" style="padding: 40px; text-align: center; margin-top: 40px; animation-delay: 0.1s;">
+                    <i class='bx bx-hive' style="font-size: 5rem; color: var(--text-secondary); margin-bottom: 20px;"></i>
+                    <h2 style="font-size: 2rem; margin-bottom: 15px;">Welcome to Student Dashboard</h2>
+                    <p style="color: var(--text-secondary); font-size: 1.1rem;">Select a tool from the sidebar to dive in.</p>
+                </div>
+            </section>
+
+            <!-- TASKS SECTION -->
+            <section id="tasks" class="nav-section" style="display: none;">
+                <div class="widget task-widget glass-panel fade-in-up">
+                    <div class="widget-header">
+                        <h2><i class='bx bx-list-check'></i> Task Manager</h2>
+                        <span class="task-count" id="task-count">0 tasks</span>
+                    </div>
+
+                    <div class="task-input-area">
+                        <input type="text" id="new-task-input" placeholder="What needs to be done?">
+                        <button id="add-task-btn" class="btn btn-primary"><i class='bx bx-plus'></i></button>
+                    </div>
+
+                    <ul class="task-list" id="task-list">
+                        <!-- Tasks inject dynamically -->
+                    </ul>
+                </div>
+            </section>
+
+            <!-- NOTES SECTION -->
+            <section id="notes" class="nav-section" style="display: none;">
+                <div class="widget notes-widget glass-panel fade-in-up">
+                    <div class="widget-header">
+                        <h2><i class='bx bx-bulb'></i> Quick Note</h2>
+                        <button id="clear-notes" class="btn-icon"><i class='bx bx-trash'></i></button>
+                    </div>
+                    <textarea id="notes-textarea" placeholder="Jot down your thoughts here..."></textarea>
+                    <div class="save-status" id="save-status">Saved</div>
+                </div>
+            </section>
+
+            <!-- TIMER SECTION -->
+            <section id="timer" class="nav-section" style="display: none;">
+                <div class="widget timer-widget glass-panel fade-in-up">
+                    <div class="widget-header">
+                        <h2><i class='bx bx-time-five'></i> Focus Timer</h2>
+                    </div>
+                    <div class="timer-display">
+                        <svg class="progress-ring" width="200" height="200">
+                            <circle class="progress-ring__circle" stroke="rgba(255,255,255,0.1)" stroke-width="8"
+                                fill="transparent" r="90" cx="100" cy="100" />
+                            <circle class="progress-ring__filled" stroke="#ffffff" stroke-width="8" fill="transparent"
+                                r="90" cx="100" cy="100" />
+                        </svg>
+                        <div class="time" id="timer-text">25:00</div>
+                    </div>
+                    <div class="timer-controls">
+                        <button id="start-timer" class="btn btn-primary"><i class='bx bx-play'></i></button>
+                        <button id="pause-timer" class="btn btn-secondary"><i class='bx bx-pause'></i></button>
+                        <button id="reset-timer" class="btn btn-outline"><i class='bx bx-reset'></i></button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROGRESS SECTION -->
+            <section id="progress" class="nav-section" style="display: none;">
+                <div class="widget progress-widget glass-panel fade-in-up">
+                    <div class="widget-header">
+                        <h2><i class='bx bx-trending-up'></i> Today's Progress</h2>
+                    </div>
+
+                    <div class="stats-container">
+                        <div class="stat-box">
+                            <i class='bx bx-time'></i>
+                            <div class="stat-info">
+                                <span class="stat-value">3.5h</span>
+                                <span class="stat-label">Focused</span>
+                            </div>
+                        </div>
+                        <div class="stat-box">
+                            <i class='bx bx-check-circle'></i>
+                            <div class="stat-info">
+                                <span class="stat-value" id="completed-stat">0</span>
+                                <span class="stat-label">Tasks Done</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="progress-bars">
+                        <div class="bar-group">
+                            <div class="bar-label">Focus Goal</div>
+                            <div class="bar-track">
+                                <div class="bar-fill" style="width: 0%" data-target="70%"></div>
+                            </div>
+                        </div>
+                        <div class="bar-group">
+                            <div class="bar-label">Productivity</div>
+                            <div class="bar-track">
+                                <div class="bar-fill" style="width: 0%" data-target="85%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Script connection -->
+    <script src="app.js"></script>
+</body>
+
+</html>
